@@ -1,26 +1,118 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@config "../../tailwind.config.ts";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-lora);
+  --font-sans: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: theme('colors.canvas');
+  color: theme('colors.indigo');
+  font-family: var(--font-sans);
+}
+
+.pattern-opacity-5 {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z' fill='%2310B981' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Floating cloud animations for Explore page */
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  25% {
+    transform: translateY(-12px) translateX(5px);
+  }
+
+  50% {
+    transform: translateY(-6px) translateX(-4px);
+  }
+
+  75% {
+    transform: translateY(-18px) translateX(3px);
+  }
+}
+
+@keyframes float-medium {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  33% {
+    transform: translateY(10px) translateX(-8px);
+  }
+
+  66% {
+    transform: translateY(-8px) translateX(6px);
+  }
+}
+
+@keyframes float-drift {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-15px) translateX(10px) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 9s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: float-drift 15s ease-in-out infinite;
+}
+
+@keyframes float-lazy {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) translateX(-6px) rotate(1deg);
+  }
+}
+
+@keyframes float-wander {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  20% {
+    transform: translateY(-8px) translateX(7px);
+  }
+
+  60% {
+    transform: translateY(6px) translateX(-5px);
+  }
+
+  80% {
+    transform: translateY(-4px) translateX(3px);
+  }
+}
+
+.animate-float-lazy {
+  animation: float-lazy 18s ease-in-out infinite;
+}
+
+.animate-float-wander {
+  animation: float-wander 14s ease-in-out infinite;
 }
